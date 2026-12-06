@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-  <title>小晴的卡皮巴拉溫泉大澡堂</title>
+  <title>可愛牛奶妹的卡皮巴拉溫泉大澡堂</title>
   <style>
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
     html, body {
@@ -77,11 +77,12 @@
     }
     .layout-btn.active { background: #E07A38; color: #fff; }
     .music-fab {
-      width: 40px; height: 40px; border-radius: 50%; border: 2px solid rgba(255,255,255,0.85);
-      background: rgba(255, 249, 238, 0.92); color: #5A3921; font-size: 18px; flex-shrink: 0;
+      width: 38px; height: 38px; border-radius: 50%; border: 2px solid rgba(255,255,255,0.85);
+      background: rgba(255, 249, 238, 0.92); color: #5A3921; font-size: 16px; font-weight: 800; flex-shrink: 0;
       display: flex; align-items: center; justify-content: center; cursor: pointer;
       box-shadow: 0 4px 12px rgba(60, 38, 20, 0.16);
     }
+    .bottom-right { display: flex; align-items: center; gap: 5px; flex-shrink: 0; }
     .title-wrap {
       text-align: center; pointer-events: none; flex: 1; min-width: 0; padding: 2px 4px 0;
     }
@@ -114,7 +115,8 @@
     }
     #app.device-tablet .pause-fab { width: 56px; height: 56px; border-width: 3px; }
     #app.device-laptop .pause-fab { width: 62px; height: 62px; border-width: 3px; }
-    #app.device-tablet .music-fab, #app.device-laptop .music-fab { width: 48px; height: 48px; font-size: 22px; }
+    #app.device-tablet .music-fab, #app.device-laptop .music-fab { width: 48px; height: 48px; font-size: 20px; }
+    #app.device-tablet .bottom-right, #app.device-laptop .bottom-right { gap: 10px; }
     #app.device-tablet .layout-switch, #app.device-laptop .layout-switch { gap: 4px; padding: 4px; }
     #app.device-tablet .layout-btn, #app.device-laptop .layout-btn { height: 40px; padding: 0 12px; font-size: 13px; }
     #app.device-tablet .title-text { font-size: clamp(19px, 2.8vw, 26px); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
@@ -174,7 +176,7 @@
         <button class="icon-btn" id="themeBtn" aria-label="切換溫泉">♨️</button>
       </div>
       <div class="title-wrap">
-        <h1 class="title-text">小晴的卡皮巴拉溫泉大澡堂</h1>
+        <h1 class="title-text">可愛牛奶妹的卡皮巴拉溫泉大澡堂</h1>
         <div class="stats-row">
           <span class="score-num" id="scoreVal">0</span>
           <span class="timer-num" id="timerVal" style="display:none;">⏱ 30</span>
@@ -195,7 +197,10 @@
         <button class="layout-btn" data-layout="tablet">平板</button>
         <button class="layout-btn" data-layout="laptop">筆電</button>
       </div>
-      <button class="music-fab" id="musicBtn" aria-label="音樂設定">🎵</button>
+      <div class="bottom-right">
+        <button class="music-fab" id="tutorialBtn" aria-label="遊戲教學與顯示設定">?</button>
+        <button class="music-fab" id="musicBtn" aria-label="音樂設定">🎵</button>
+      </div>
     </div>
 
     <div class="modal-backdrop" id="pauseModal">
@@ -255,6 +260,54 @@
         <div id="musicInfo" style="font-size:12px;color:#7A4B2A;line-height:1.5;">預設：https://youtu.be/40VIYD5CxI4（點擊畫面自動播放）</div>
       </div>
     </div>
+
+    <div class="modal-backdrop" id="tutorialModal">
+      <div class="modal-card" style="text-align:left;">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+          <strong style="font-size:17px;">📖 遊戲教學與顯示設定</strong>
+          <button id="closeTutorialBtn" style="border:none;background:#F2E3CA;border-radius:50%;width:32px;height:32px;cursor:pointer;font-weight:bold;">✕</button>
+        </div>
+        <div style="display:grid;gap:8px;margin-bottom:12px;">
+          <div style="background:#fff;padding:10px 12px;border-radius:14px;border:1px solid #EBD8B8;display:flex;gap:10px;align-items:flex-start;">
+            <span style="font-size:22px;line-height:1;">🍊</span>
+            <div>
+              <div style="font-weight:800;font-size:13px;">1. 點擊讓水果疊高高（最多 4 排）</div>
+              <div style="font-size:12px;color:#7B563A;line-height:1.45;margin-top:2px;">看準上方移動的水果與對準線，輕點畫面或按空白鍵，就能把水果疊到卡皮巴拉頭上！</div>
+            </div>
+          </div>
+          <div style="background:#fff;padding:10px 12px;border-radius:14px;border:1px solid #EBD8B8;display:flex;gap:10px;align-items:flex-start;">
+            <span style="font-size:22px;line-height:1;">✨</span>
+            <div>
+              <div style="font-weight:800;font-size:13px;">2. 三連合成 1.5 倍大水果（+5 分）</div>
+              <div style="font-size:12px;color:#7B563A;line-height:1.45;margin-top:2px;">橫排、直排或斜線有 3 個一樣水果連在一起，會合成 1.5 倍超大水果並加 5 分、卡皮巴拉大笑！</div>
+            </div>
+          </div>
+          <div style="background:#fff;padding:10px 12px;border-radius:14px;border:1px solid #EBD8B8;display:flex;gap:10px;align-items:flex-start;">
+            <span style="font-size:22px;line-height:1;">♨️</span>
+            <div>
+              <div style="font-weight:800;font-size:13px;">3. 掉進溫泉也超療癒 · 輕拍有驚喜</div>
+              <div style="font-size:12px;color:#7B563A;line-height:1.45;margin-top:2px;">掉進水裡會漂浮在水面陪你泡湯，永遠不失敗！輕拍卡皮巴拉還會冒愛心或打哈欠喔。</div>
+            </div>
+          </div>
+        </div>
+        <div style="font-size:12px;font-weight:800;color:#6E492D;margin-bottom:6px;">輔助顯示設定</div>
+        <div style="display:flex;justify-content:space-between;align-items:center;background:#fff;padding:10px 12px;border-radius:14px;border:1px solid #EBD8B8;margin-bottom:8px;">
+          <div>
+            <div style="font-weight:700;font-size:13px;">水果落下軌跡線</div>
+            <div style="font-size:11px;color:#876246;">顯示虛線與落點提示</div>
+          </div>
+          <button id="trajToggleBtn" class="pill-btn active" style="flex:none;padding:6px 12px;">顯示中</button>
+        </div>
+        <div style="display:flex;justify-content:space-between;align-items:center;background:#fff;padding:10px 12px;border-radius:14px;border:1px solid #EBD8B8;margin-bottom:12px;">
+          <div>
+            <div style="font-weight:700;font-size:13px;">顯示下一顆水果</div>
+            <div style="font-size:11px;color:#876246;">在右上角預告下一顆水果</div>
+          </div>
+          <button id="nextToggleBtn" class="pill-btn active" style="flex:none;padding:6px 12px;">顯示中</button>
+        </div>
+        <button id="tutorialOkBtn" style="width:100%;padding:11px;border-radius:14px;border:none;background:#E07A38;color:#fff;font-weight:800;font-size:14px;cursor:pointer;">我知道了，開始泡溫泉玩遊戲！</button>
+      </div>
+    </div>
   </div>
 
   <script>
@@ -279,6 +332,12 @@
     var modalReplayBtn = document.getElementById('modalReplayBtn');
     var musicModal = document.getElementById('musicModal');
     var closeMusicBtn = document.getElementById('closeMusicBtn');
+    var tutorialBtn = document.getElementById('tutorialBtn');
+    var tutorialModal = document.getElementById('tutorialModal');
+    var closeTutorialBtn = document.getElementById('closeTutorialBtn');
+    var tutorialOkBtn = document.getElementById('tutorialOkBtn');
+    var trajToggleBtn = document.getElementById('trajToggleBtn');
+    var nextToggleBtn = document.getElementById('nextToggleBtn');
     var waterToggleBtn = document.getElementById('waterToggleBtn');
     var ytModeBtn = document.getElementById('ytModeBtn');
     var uploadModeBtn = document.getElementById('uploadModeBtn');
@@ -463,6 +522,15 @@
     var stackZoom = 1, targetZoom = 1, pendingMatchCheck = false;
     var capyHappy = 0, capyLaugh = 0, capyYawn = 0, capyEar = 0, capySquish = 0, eggIdx = 0;
     var eyeCareEnabled = true, eyeCareElapsed = 0, sleepPhase = 'awake', sleepYawnTimer = 0, sleepDimAlpha = 0, zzzSpawnTimer = 0, sleepBubblePhase = 0;
+    var showTrajectory = localStorage.getItem('capy_show_trajectory') !== 'false';
+    var showNextFruit = localStorage.getItem('capy_show_next') !== 'false';
+    function syncDisplayToggleUi() {
+      trajToggleBtn.textContent = showTrajectory ? '顯示中' : '已隱藏';
+      trajToggleBtn.className = 'pill-btn' + (showTrajectory ? ' active' : '');
+      nextToggleBtn.textContent = showNextFruit ? '顯示中' : '已隱藏';
+      nextToggleBtn.className = 'pill-btn' + (showNextFruit ? ' active' : '');
+    }
+    syncDisplayToggleUi();
 
     function getDeviceProfile() {
       if (layoutMode !== 'auto') return layoutMode;
@@ -545,7 +613,7 @@
       pauseBtn.innerHTML = paused ? PLAY_SVG : PAUSE_SVG;
       pauseBtn.setAttribute('aria-label', paused ? '繼續遊戲' : '暫停遊戲');
       pauseBtn.style.display = (!challengeEnded && sleepPhase === 'awake') ? 'flex' : 'none';
-      if (paused && !challengeEnded && sleepPhase === 'awake' && !musicModal.classList.contains('open')) {
+      if (paused && !challengeEnded && sleepPhase === 'awake' && !musicModal.classList.contains('open') && !tutorialModal.classList.contains('open')) {
         pauseModal.classList.add('open');
       } else {
         pauseModal.classList.remove('open');
@@ -703,11 +771,12 @@
 
     window.addEventListener('keydown', function(e) {
       if (e.code === 'KeyP' || e.code === 'Escape') {
+        if (tutorialModal.classList.contains('open')) { e.preventDefault(); tutorialModal.classList.remove('open'); updatePauseUi(); return; }
         if (musicModal.classList.contains('open')) { e.preventDefault(); musicModal.classList.remove('open'); updatePauseUi(); return; }
         if (!challengeEnded && sleepPhase === 'awake') { e.preventDefault(); togglePause(); }
         return;
       }
-      if (musicModal.classList.contains('open') || sleepPhase !== 'awake' || challengeEnded) return;
+      if (musicModal.classList.contains('open') || tutorialModal.classList.contains('open') || sleepPhase !== 'awake' || challengeEnded) return;
       if (e.code === 'Space' || e.code === 'ArrowDown' || e.code === 'Enter') {
         e.preventDefault();
         if (paused) { togglePause(); return; }
@@ -767,6 +836,21 @@
       if (waterGain && audioCtx) waterGain.gain.setTargetAtTime((!muted && !paused && waterEnabled) ? 0.085 : 0, audioCtx.currentTime, 0.08);
       if (!muted) { unlockAll(); playChime(); }
       syncMusic();
+    });
+
+    tutorialBtn.addEventListener('click', function(e){ e.stopPropagation(); unlockAll(); tutorialModal.classList.add('open'); updatePauseUi(); });
+    closeTutorialBtn.addEventListener('click', function(){ tutorialModal.classList.remove('open'); updatePauseUi(); });
+    tutorialOkBtn.addEventListener('click', function(){ tutorialModal.classList.remove('open'); updatePauseUi(); });
+    tutorialModal.addEventListener('click', function(e){ if (e.target === tutorialModal) { tutorialModal.classList.remove('open'); updatePauseUi(); } });
+    trajToggleBtn.addEventListener('click', function(){
+      showTrajectory = !showTrajectory;
+      try { localStorage.setItem('capy_show_trajectory', String(showTrajectory)); } catch(err) {}
+      syncDisplayToggleUi();
+    });
+    nextToggleBtn.addEventListener('click', function(){
+      showNextFruit = !showNextFruit;
+      try { localStorage.setItem('capy_show_next', String(showNextFruit)); } catch(err) {}
+      syncDisplayToggleUi();
     });
 
     musicBtn.addEventListener('click', function(e){ e.stopPropagation(); unlockAll(); musicModal.classList.add('open'); updatePauseUi(); });
@@ -1144,6 +1228,18 @@
       falling.forEach(function(f){ ctx.save(); ctx.translate(f.x, f.y); ctx.rotate(f.rot); ctx.scale(ITEM_SCALE, ITEM_SCALE); drawItem(f.kind); ctx.restore(); });
       if (!challengeEnded && sleepPhase === 'awake') {
         var py = previewWorldY();
+        if (showTrajectory) {
+          var endWY = Math.max(py + 34, getTrajectoryTargetY(previewX));
+          ctx.save();
+          ctx.strokeStyle = theme === 'starry' ? 'rgba(255,240,180,0.36)' : 'rgba(130,82,48,0.28)';
+          ctx.lineWidth = 2.2;
+          ctx.setLineDash([6, 7]);
+          ctx.beginPath(); ctx.moveTo(previewX, py + 24); ctx.lineTo(previewX, endWY - 6); ctx.stroke();
+          ctx.setLineDash([]);
+          ctx.fillStyle = theme === 'starry' ? 'rgba(255,240,180,0.45)' : 'rgba(224,122,56,0.35)';
+          ctx.beginPath(); ctx.ellipse(previewX, endWY, 10, 4, 0, 0, 6.283); ctx.fill();
+          ctx.restore();
+        }
         ctx.save(); ctx.translate(previewX, py + Math.sin(elapsed * 4) * 2.5); ctx.scale(ITEM_SCALE, ITEM_SCALE); drawItem(previewKind); ctx.restore();
       }
       // Left pink friend with white towel & Right green sprout frog & wooden orange bucket
@@ -1178,6 +1274,9 @@
       }
       drawPtList(false);
       ctx.restore();
+      if (showNextFruit && !challengeEnded) {
+        drawNextFruitPreview();
+      }
       if (sleepDimAlpha > 0.005) {
         ctx.fillStyle = 'rgba(14,18,38,' + sleepDimAlpha.toFixed(3) + ')';
         ctx.fillRect(0, 0, width, height);
@@ -1185,6 +1284,45 @@
         drawPtList(true);
         ctx.restore();
       }
+      ctx.restore();
+    }
+
+    function getTrajectoryTargetY(wx) {
+      var best = null, bestD = Infinity;
+      stacked.forEach(function(t) {
+        var hasAbove = stacked.some(function(o){ return o.colIndex === t.colIndex && o.y < t.y - 2; });
+        if (hasAbove) return;
+        var tol = mode === 'casual' ? Math.max(22, t.halfW) : Math.max(19, t.halfW * 0.9);
+        var d = Math.abs(wx - t.x);
+        if (d <= tol && d < bestD) { best = t; bestD = d; }
+      });
+      if (best) return best.y - best.halfH;
+      var reach = mode === 'casual' ? 96 : 88;
+      if (Math.abs(wx) <= reach) {
+        for (var c = 0; c < HEAD_COLS.length; c++) {
+          var occ = stacked.some(function(s){ return s.colIndex === c; });
+          if (!occ && Math.abs(wx - HEAD_COLS[c]) <= 30) return -112;
+        }
+      }
+      return 0;
+    }
+
+    function drawNextFruitPreview() {
+      var p = getDeviceProfile(), isC = height < 520, isS = p === 'mobile' || isC;
+      var boxW = isS ? 48 : 64, boxH = isS ? 58 : 74, mx = isS ? 10 : 20;
+      var bx = width - mx - boxW, by = isC ? 62 : p === 'mobile' ? 66 : p === 'tablet' ? 84 : 92;
+      ctx.save();
+      ctx.fillStyle = theme === 'starry' ? 'rgba(30,42,74,0.85)' : 'rgba(255,249,238,0.92)';
+      ctx.strokeStyle = theme === 'starry' ? 'rgba(255,240,180,0.5)' : 'rgba(255,255,255,0.96)';
+      ctx.lineWidth = 2.5;
+      ctx.beginPath(); ctx.roundRect(bx, by, boxW, boxH, 16); ctx.fill(); ctx.stroke();
+      ctx.fillStyle = theme === 'starry' ? '#FFE8A3' : '#7A4B2A';
+      ctx.font = '800 ' + (isS ? 10 : 12) + 'px sans-serif';
+      ctx.textAlign = 'center'; ctx.textBaseline = 'top';
+      ctx.fillText('下一顆', bx + boxW / 2, by + (isS ? 6 : 8));
+      var sc = isS ? 0.48 : 0.64;
+      ctx.translate(bx + boxW / 2, by + boxH * 0.64); ctx.scale(sc, sc);
+      drawItem(nextKind);
       ctx.restore();
     }
 
